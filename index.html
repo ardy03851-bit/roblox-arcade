@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#08080a">
+<title>Arcade — Roblox launcher</title>
+<meta name="description" content="A fast, quiet launcher for Roblox experiences on iPad. Browse live games and open them in the real Roblox client.">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://tr.rbxcdn.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="app">
+  <header class="topbar">
+    <div class="search glass" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="q" type="search" inputmode="search" placeholder="Search games" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search games">
+      <button id="clear" class="clear" type="button" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+      </button>
+    </div>
+    <button id="favBtn" class="pill glass" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6l2.35 4.76 5.25.77-3.8 3.7.9 5.23L12 16.6l-4.7 2.46.9-5.23-3.8-3.7 5.25-.77L12 4.6z"/></svg>
+      <span>Saved</span>
+    </button>
+  </header>
+
+  <section class="feature" id="feature" aria-label="Featured game"></section>
+
+  <nav class="chips" id="chips" aria-label="Categories">
+    <button class="chip is-on" data-cat="trending" type="button">Trending</button>
+    <button class="chip" data-cat="top" type="button">Top rated</button>
+    <button class="chip" data-cat="obby" type="button">Obby</button>
+    <button class="chip" data-cat="tycoon" type="button">Tycoons</button>
+    <button class="chip" data-cat="simulator" type="button">Simulators</button>
+    <button class="chip" data-cat="rpg" type="button">RPG</button>
+    <button class="chip" data-cat="survival" type="button">Survival</button>
+    <button class="chip" data-cat="horror" type="button">Horror</button>
+  </nav>
+
+  <section class="rail-wrap" id="railWrap" hidden aria-label="Recently played">
+    <div class="rail-head"><h2>Continue</h2><button id="clearRecent" type="button">Clear</button></div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="list-wrap">
+    <div class="list-head">
+      <h2 id="listTitle">Trending now</h2>
+      <span id="listCount" class="count"></span>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="empty" id="empty" hidden>
+      <p>No match in the local catalog.</p>
+      <a id="webSearch" class="ghost-btn" href="https://www.roblox.com/discover" target="_blank" rel="noopener">Search all of Roblox</a>
+    </div>
+    <div id="sentinel" class="sentinel"></div>
+  </section>
+
+  <footer class="foot">
+    <p>Launches the real Roblox experience. Browser play runs Roblox's own beta client and needs a Roblox sign-in; the app hand-off uses the Roblox app on this device.</p>
+    <p class="tiny">Game data and artwork from Roblox public APIs · Not affiliated with Roblox Corporation</p>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <button class="sheet-close glass" id="sheetClose" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+  </button>
+  <div class="sheet-art" id="sheetArt"></div>
+  <div class="sheet-body">
+    <h2 id="sheetTitle"></h2>
+    <p class="creator" id="sheetCreator"></p>
+    <div class="stats" id="sheetStats"></div>
+    <div class="actions">
+      <button class="cta" id="playBrowser" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l10 6.5-10 6.5z"/></svg>
+        Play in browser
+      </button>
+      <button class="cta ghost" id="playApp" type="button">Open in Roblox app</button>
+    </div>
+    <p class="note" id="sheetNote"></p>
+    <div class="sheet-links">
+      <button id="saveBtn" class="link-btn" type="button">Save</button>
+      <a id="pageLink" class="link-btn" href="https://www.roblox.com" target="_blank" rel="noopener">Game page</a>
+    </div>
+    <p class="desc" id="sheetDesc"></p>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
